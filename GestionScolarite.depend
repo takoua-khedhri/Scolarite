@@ -1,0 +1,45 @@
+# depslib dependency file v1.0
+1737977137 source:c:\users\mohamednacer.hammami\desktop\gestionscolarite\cours.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"cours.h"
+
+1737977020 c:\users\mohamednacer.hammami\desktop\gestionscolarite\cours.h
+
+1737978568 source:c:\users\mohamednacer.hammami\desktop\gestionscolarite\enseignants.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"enseignants.h"
+
+1737977030 c:\users\mohamednacer.hammami\desktop\gestionscolarite\enseignants.h
+
+1737978583 source:c:\users\mohamednacer.hammami\desktop\gestionscolarite\etudiants.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"etudiants.h"
+
+1737977008 c:\users\mohamednacer.hammami\desktop\gestionscolarite\etudiants.h
+
+1737978612 source:c:\users\mohamednacer.hammami\desktop\gestionscolarite\gestion_scolarite.c
+	<stdio.h>
+	<stdlib.h>
+	"etudiants.h"
+	"cours.h"
+	"enseignants.h"
+	"notes.h"
+
+1737977040 c:\users\mohamednacer.hammami\desktop\gestionscolarite\notes.h
+
+1737977152 source:c:\users\mohamednacer.hammami\desktop\gestionscolarite\main.c
+	<stdio.h>
+	"gestion_scolarite.h"
+
+1737978640 c:\users\mohamednacer.hammami\desktop\gestionscolarite\gestion_scolarite.h
+	"etudiants.h"
+	"cours.h"
+	"enseignants.h"
+	"notes.h"
+
