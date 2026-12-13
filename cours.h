@@ -8,7 +8,7 @@ typedef struct {
     int credits;
 } Cours;
 
-// Déclarations des fonctions CRUD pour les cours
+// DÃ©clarations des fonctions CRUD pour les cours
 void ajouterCours();
 void modifierCours();
 void supprimerCours();

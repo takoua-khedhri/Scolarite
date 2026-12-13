@@ -1,14 +1,16 @@
 # Scolarité – School management console app in C
 
+[![Build](https://github.com/takoua-khedhri/Scolarite/actions/workflows/build.yml/badge.svg)](https://github.com/takoua-khedhri/Scolarite/actions/workflows/build.yml)
+
 A console application written in C to manage students, courses, teachers and grades, with data stored in plain text files. It is a Code::Blocks project.
 
 ## Features
 
 - **Main menu** with four modules: Students, Courses, Teachers, Grades
 - **CRUD in each module**: add, modify, delete and list records
-- **Text-file storage** in `data/` (`etudiants.txt`, `cours.txt`, `enseignants.txt`, `notes.txt`); deletion rewrites the file through a temporary file
+- **Text-file storage** in `data/` (`etudiants.txt`, `cours.txt`, `enseignants.txt`, `notes.txt`); modify and delete rewrite the file safely through a temporary file
 - **Default data**: at start-up, empty files are filled with a few sample records
-- **Input checks** on menu choices (invalid input is rejected and the buffer cleared)
+- **Input checks**: invalid menu choices are rejected, and every text input has a length limit
 
 Data model:
 
@@ -22,7 +24,8 @@ Data model:
 ## Tech stack
 
 - C (standard library: `stdio`, `stdlib`, `string`)
-- GCC through the Code::Blocks IDE (`GestionScolarite.cbp`, `-Wall`)
+- GCC, `make`, Code::Blocks project (`GestionScolarite.cbp`)
+- **CI**: GitHub Actions compiles with `-Wall -Wextra -Werror` and runs a smoke test on every push
 
 ## Project structure
 
@@ -35,6 +38,8 @@ enseignants.c/.h          # teachers CRUD
 notes.c/.h                # grades CRUD
 data/                     # text files used at runtime
 GestionScolarite.cbp      # Code::Blocks project
+Makefile                  # build with make
+.github/workflows/        # CI: compile + smoke test
 ```
 
 ## Getting started
@@ -50,19 +55,17 @@ With Code::Blocks: open `GestionScolarite.cbp`, then *Build and run*.
 From a terminal, in the project folder:
 
 ```bash
-gcc -Wall main.c gestion_scolarite.c etudiants.c cours.c enseignants.c notes.c -o gestion_scolarite
-./gestion_scolarite
+make          # builds ./gestion_scolarite
+make run      # builds and starts the menu
 ```
 
 Run the program from the project root so that the relative `data/` paths are found.
 
-> **Current state:** the sources do not compile yet as committed. Some files include `etudiant.h`, `enseignant.h` and `note.h` while the headers are named `etudiants.h`, `enseignants.h` and `notes.h`, and a few struct fields are spelled differently in the `.c` and `.h` files (for example `dateNaissance` / `date_naissance`). These need to be aligned first.
-
 ## What I'd improve
 
-- Make the project build cleanly: fix the header names and field names, declare the `initialiser*()` functions in `gestion_scolarite.h`, and move `afficherMenuPrincipal()` out of `main()` (nested functions are a GCC-only extension). A `Makefile` and a small CI job running `gcc -Wall -Werror` would catch this.
-- Make file handling robust: the "modify" functions move back by `sizeof(struct)` in a text file, which does not match the length of a written line; rewriting through a temporary file (as delete already does) is safer. `scanf("%s")` should also have a width limit (for example `%99s`).
-- Clean the repository: remove the compiled files (`bin/`, `obj/`, `.exe`, `.o`), the empty `Untitled1.c` and the duplicate `.txt` files at the root, add a `.gitignore`, and restore `data/notes.txt`, which currently contains notes in French instead of grade data.
+- Store the data in a real format (CSV with quoting, or SQLite) so that names with spaces are supported.
+- Check that IDs are unique and that a grade refers to an existing student and course.
+- Add unit tests for the file functions and run them in the CI.
 
 ---
 

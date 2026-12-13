@@ -3,16 +3,16 @@
 
 // Structure pour une note
 typedef struct {
-    int id_etudiant;
-    char code_cours[10];
+    int idEtudiant;
+    char codeCours[10];
     float note;
 } Note;
 
-// Déclarations des fonctions CRUD pour les notes
+// DÃ©clarations des fonctions CRUD pour les notes
 void ajouterNote();
 void modifierNote();
 void supprimerNote();
 void afficherNotes();
-Note* rechercherNote(int id_etudiant, char* code_cours);
+Note* rechercherNote(int idEtudiant, char* codeCours);
 
 #endif

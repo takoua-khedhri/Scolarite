@@ -1,24 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "etudiant.h"
+#include "gestion_scolarite.h"
+#include "etudiants.h"
 #include "cours.h"
-#include "enseignant.h"
-#include "note.h"
+#include "enseignants.h"
+#include "notes.h"
 
 void initialiserEtudiants() {
     FILE *fichier = fopen("data/etudiants.txt", "a+"); // Ouvre le fichier en mode ajout (a+)
     if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des étudiants.\n");
+        printf("Erreur d'ouverture du fichier des Ã©tudiants.\n");
         return;
     }
 
-    // Vérification si le fichier est vide (aucun étudiant n'est encore ajouté)
+    // VÃ©rification si le fichier est vide (aucun Ã©tudiant n'est encore ajoutÃ©)
     fseek(fichier, 0, SEEK_END);
     if (ftell(fichier) == 0) {
-        // Ajouter des étudiants par défaut si le fichier est vide
-        fprintf(fichier, "John Doe, 1998-05-12, 12345\n");
-        fprintf(fichier, "Jane Smith, 1999-08-24, 67890\n");
-        printf("Fichier des étudiants initialisé avec des données par défaut.\n");
+        // Ajouter des Ã©tudiants par dÃ©faut si le fichier est vide
+        fprintf(fichier, "12345 Doe John 1998-05-12\n");
+        fprintf(fichier, "67890 Smith Jane 1999-08-24\n");
+        printf("Fichier des Ã©tudiants initialisÃ© avec des donnÃ©es par dÃ©faut.\n");
     }
 
     fclose(fichier);
@@ -33,10 +34,10 @@ void initialiserCours() {
 
     fseek(fichier, 0, SEEK_END);
     if (ftell(fichier) == 0) {
-        // Ajouter des cours par défaut si le fichier est vide
-        fprintf(fichier, "Maths, MATH101, 3\n");
-        fprintf(fichier, "Physique, PHY102, 4\n");
-        printf("Fichier des cours initialisé avec des données par défaut.\n");
+        // Ajouter des cours par dÃ©faut si le fichier est vide
+        fprintf(fichier, "Maths MATH101 3\n");
+        fprintf(fichier, "Physique PHY102 4\n");
+        printf("Fichier des cours initialisÃ© avec des donnÃ©es par dÃ©faut.\n");
     }
 
     fclose(fichier);
@@ -51,10 +52,10 @@ void initialiserEnseignants() {
 
     fseek(fichier, 0, SEEK_END);
     if (ftell(fichier) == 0) {
-        // Ajouter des enseignants par défaut si le fichier est vide
-        fprintf(fichier, "Dr. Martin, Mathématiques\n");
-        fprintf(fichier, "Prof. Robert, Physique\n");
-        printf("Fichier des enseignants initialisé avec des données par défaut.\n");
+        // Ajouter des enseignants par dÃ©faut si le fichier est vide
+        fprintf(fichier, "1 Martin Paul Mathematiques\n");
+        fprintf(fichier, "2 Robert Claire Physique\n");
+        printf("Fichier des enseignants initialisÃ© avec des donnÃ©es par dÃ©faut.\n");
     }
 
     fclose(fichier);
@@ -69,10 +70,10 @@ void initialiserNotes() {
 
     fseek(fichier, 0, SEEK_END);
     if (ftell(fichier) == 0) {
-        // Ajouter des notes par défaut si le fichier est vide
-        fprintf(fichier, "12345, MATH101, 15\n");
-        fprintf(fichier, "67890, PHY102, 18\n");
-        printf("Fichier des notes initialisé avec des données par défaut.\n");
+        // Ajouter des notes par dÃ©faut si le fichier est vide
+        fprintf(fichier, "12345 MATH101 15.00\n");
+        fprintf(fichier, "67890 PHY102 18.00\n");
+        printf("Fichier des notes initialisÃ© avec des donnÃ©es par dÃ©faut.\n");
     }
 
     fclose(fichier);

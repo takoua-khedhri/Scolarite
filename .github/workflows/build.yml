@@ -1,0 +1,19 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build:
+    name: Compile with GCC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile (warnings treated as errors)
+        run: make CFLAGS="-std=c11 -Wall -Wextra -Werror"
+
+      - name: Smoke test (open the menu and quit)
+        run: echo 5 | ./gestion_scolarite

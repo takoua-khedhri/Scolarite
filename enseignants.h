@@ -9,7 +9,7 @@ typedef struct {
     int id;
 } Enseignant;
 
-// Déclarations des fonctions CRUD pour les enseignants
+// DÃ©clarations des fonctions CRUD pour les enseignants
 void ajouterEnseignant();
 void modifierEnseignant();
 void supprimerEnseignant();

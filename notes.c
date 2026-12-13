@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "note.h"
+#include "notes.h"
 
 #define FICHIER_NOTES "data/notes.txt"
 
@@ -15,60 +15,68 @@ void ajouterNote() {
         return;
     }
 
-    printf("ID Ètudiant : ");
+    printf("ID √©tudiant : ");
     scanf("%d", &note.idEtudiant);
     printf("Code du cours : ");
-    scanf("%s", note.codeCours);
+    scanf("%9s", note.codeCours);
     printf("Note : ");
     scanf("%f", &note.note);
 
     fprintf(fichier, "%d %s %.2f\n", note.idEtudiant, note.codeCours, note.note);
 
     fclose(fichier);
-    printf("Note ajoutÈe avec succËs.\n");
+    printf("Note ajout√©e avec succ√®s.\n");
 }
 
 // Fonction pour modifier une note
 void modifierNote() {
     int idEtudiant;
-    char codeCours[50];
-    printf("Entrez l'ID de l'Ètudiant et le code du cours pour modifier la note : ");
-    scanf("%d %s", &idEtudiant, codeCours);
+    char codeCours[10];
+    printf("Entrez l'ID de l'√©tudiant et le code du cours : ");
+    if (scanf("%d %9s", &idEtudiant, codeCours) != 2) {
+        printf("Entr√©e invalide.\n");
+        return;
+    }
 
-    FILE *fichier = fopen(FICHIER_NOTES, "r+");
-    if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des notes.\n");
+    FILE *fichier = fopen(FICHIER_NOTES, "r");
+    FILE *temp = fopen("data/temp.txt", "w");
+    if (fichier == NULL || temp == NULL) {
+        printf("Erreur d'ouverture des fichiers.\n");
+        if (fichier) fclose(fichier);
+        if (temp) fclose(temp);
         return;
     }
 
     Note note;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %f\n", &note.idEtudiant, note.codeCours, &note.note) != EOF) {
+    while (fscanf(fichier, "%d %9s %f", &note.idEtudiant, note.codeCours, &note.note) == 3) {
         if (note.idEtudiant == idEtudiant && strcmp(note.codeCours, codeCours) == 0) {
             printf("Entrez la nouvelle note : ");
             scanf("%f", &note.note);
-
-            fseek(fichier, -sizeof(Note), SEEK_CUR);
-            fprintf(fichier, "%d %s %.2f\n", note.idEtudiant, note.codeCours, note.note);
-            printf("Note modifiÈe avec succËs.\n");
             trouve = 1;
-            break;
         }
-    }
-
-    if (!trouve) {
-        printf("Note non trouvÈe.\n");
+        fprintf(temp, "%d %s %.2f\n", note.idEtudiant, note.codeCours, note.note);
     }
 
     fclose(fichier);
+    fclose(temp);
+
+    if (trouve) {
+        remove(FICHIER_NOTES);
+        rename("data/temp.txt", FICHIER_NOTES);
+        printf("Note modifi√©e avec succ√®s.\n");
+    } else {
+        remove("data/temp.txt");
+        printf("Note non trouv√©e.\n");
+    }
 }
 
 // Fonction pour supprimer une note
 void supprimerNote() {
     int idEtudiant;
-    char codeCours[50];
-    printf("Entrez l'ID de l'Ètudiant et le code du cours pour supprimer la note : ");
-    scanf("%d %s", &idEtudiant, codeCours);
+    char codeCours[10];
+    printf("Entrez l'ID de l'√©tudiant et le code du cours pour supprimer la note : ");
+    scanf("%d %9s", &idEtudiant, codeCours);
 
     FILE *fichier = fopen(FICHIER_NOTES, "r");
     FILE *temp = fopen("data/temp.txt", "w");
@@ -79,7 +87,7 @@ void supprimerNote() {
 
     Note note;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %f\n", &note.idEtudiant, note.codeCours, &note.note) != EOF) {
+    while (fscanf(fichier, "%d %9s %f", &note.idEtudiant, note.codeCours, &note.note) == 3) {
         if (note.idEtudiant != idEtudiant || strcmp(note.codeCours, codeCours) != 0) {
             fprintf(temp, "%d %s %.2f\n", note.idEtudiant, note.codeCours, note.note);
         } else {
@@ -93,9 +101,9 @@ void supprimerNote() {
     if (trouve) {
         remove(FICHIER_NOTES);
         rename("data/temp.txt", FICHIER_NOTES);
-        printf("Note supprimÈe avec succËs.\n");
+        printf("Note supprim√©e avec succ√®s.\n");
     } else {
-        printf("Note non trouvÈe.\n");
+        printf("Note non trouv√©e.\n");
     }
 }
 
@@ -109,8 +117,8 @@ void afficherNotes() {
     }
 
     Note note;
-    printf("ID …tudiant\tCode Cours\tNote\n");
-    while (fscanf(fichier, "%d %s %f\n", &note.idEtudiant, note.codeCours, &note.note) != EOF) {
+    printf("ID √âtudiant\tCode Cours\tNote\n");
+    while (fscanf(fichier, "%d %9s %f", &note.idEtudiant, note.codeCours, &note.note) == 3) {
         printf("%d\t%s\t%.2f\n", note.idEtudiant, note.codeCours, note.note);
     }
 

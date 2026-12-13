@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "enseignant.h"
+#include "enseignants.h"
 
 #define FICHIER_ENSEIGNANTS "data/enseignants.txt"
 
@@ -16,63 +16,70 @@ void ajouterEnseignant() {
     }
 
     printf("Nom : ");
-    scanf("%s", enseignant.nom);
-    printf("Prénom : ");
-    scanf("%s", enseignant.prenom);
-    printf("Spécialité : ");
-    scanf("%s", enseignant.specialite);
+    scanf("%99s", enseignant.nom);
+    printf("PrÃ©nom : ");
+    scanf("%99s", enseignant.prenom);
+    printf("SpÃ©cialitÃ© : ");
+    scanf("%99s", enseignant.specialite);
     printf("ID Enseignant : ");
     scanf("%d", &enseignant.id);
 
-    fprintf(fichier, "%d %s %s %s\n", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
+    fprintf(fichier, "%d %s %s %s", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
 
     fclose(fichier);
-    printf("Enseignant ajouté avec succès.\n");
+    printf("Enseignant ajoutÃ© avec succÃ¨s.\n");
 }
 
 // Fonction pour modifier un enseignant
 void modifierEnseignant() {
     int id;
-    printf("Entrez l'ID de l'enseignant à modifier : ");
-    scanf("%d", &id);
+    printf("Entrez l'ID de l'enseignant Ã  modifier : ");
+    if (scanf("%d", &id) != 1) {
+        printf("EntrÃ©e invalide.\n");
+        return;
+    }
 
-    FILE *fichier = fopen(FICHIER_ENSEIGNANTS, "r+");
-    if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des enseignants.\n");
+    FILE *fichier = fopen(FICHIER_ENSEIGNANTS, "r");
+    FILE *temp = fopen("data/temp.txt", "w");
+    if (fichier == NULL || temp == NULL) {
+        printf("Erreur d'ouverture des fichiers.\n");
+        if (fichier) fclose(fichier);
+        if (temp) fclose(temp);
         return;
     }
 
     Enseignant enseignant;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %s %s\n", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) != EOF) {
+    while (fscanf(fichier, "%d %99s %99s %99s", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) == 4) {
         if (enseignant.id == id) {
             printf("Entrez le nouveau nom : ");
-            scanf("%s", enseignant.nom);
-            printf("Entrez le nouveau prénom : ");
-            scanf("%s", enseignant.prenom);
-            printf("Entrez la nouvelle spécialité : ");
-            scanf("%s", enseignant.specialite);
-
-            // Repositionner le curseur et réécrire les informations
-            fseek(fichier, -sizeof(Enseignant), SEEK_CUR);
-            fprintf(fichier, "%d %s %s %s\n", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
-            printf("Enseignant modifié avec succès.\n");
+            scanf("%99s", enseignant.nom);
+            printf("Entrez le nouveau prÃ©nom : ");
+            scanf("%99s", enseignant.prenom);
+            printf("Entrez la nouvelle spÃ©cialitÃ© : ");
+            scanf("%99s", enseignant.specialite);
             trouve = 1;
-            break;
         }
-    }
-
-    if (!trouve) {
-        printf("Enseignant non trouvé.\n");
+        fprintf(temp, "%d %s %s %s", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
     }
 
     fclose(fichier);
+    fclose(temp);
+
+    if (trouve) {
+        remove(FICHIER_ENSEIGNANTS);
+        rename("data/temp.txt", FICHIER_ENSEIGNANTS);
+        printf("Enseignant modifiÃ© avec succÃ¨s.\n");
+    } else {
+        remove("data/temp.txt");
+        printf("Enseignant non trouvÃ©.\n");
+    }
 }
 
 // Fonction pour supprimer un enseignant
 void supprimerEnseignant() {
     int id;
-    printf("Entrez l'ID de l'enseignant à supprimer : ");
+    printf("Entrez l'ID de l'enseignant Ã  supprimer : ");
     scanf("%d", &id);
 
     FILE *fichier = fopen(FICHIER_ENSEIGNANTS, "r");
@@ -84,9 +91,9 @@ void supprimerEnseignant() {
 
     Enseignant enseignant;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %s %s\n", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) != EOF) {
+    while (fscanf(fichier, "%d %99s %99s %99s", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) == 4) {
         if (enseignant.id != id) {
-            fprintf(temp, "%d %s %s %s\n", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
+            fprintf(temp, "%d %s %s %s", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
         } else {
             trouve = 1;
         }
@@ -98,9 +105,9 @@ void supprimerEnseignant() {
     if (trouve) {
         remove(FICHIER_ENSEIGNANTS);
         rename("data/temp.txt", FICHIER_ENSEIGNANTS);
-        printf("Enseignant supprimé avec succès.\n");
+        printf("Enseignant supprimÃ© avec succÃ¨s.\n");
     } else {
-        printf("Enseignant non trouvé.\n");
+        printf("Enseignant non trouvÃ©.\n");
     }
 }
 
@@ -114,9 +121,9 @@ void afficherEnseignants() {
     }
 
     Enseignant enseignant;
-    printf("ID\tNom\tPrénom\tSpécialité\n");
-    while (fscanf(fichier, "%d %s %s %s\n", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) != EOF) {
-        printf("%d\t%s\t%s\t%s\n", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
+    printf("ID\tNom\tPrÃ©nom\tSpÃ©cialitÃ©\n");
+    while (fscanf(fichier, "%d %99s %99s %99s", &enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite) == 4) {
+        printf("%d\t%s\t%s\t%s", enseignant.id, enseignant.nom, enseignant.prenom, enseignant.specialite);
     }
 
     fclose(fichier);

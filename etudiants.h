@@ -1,15 +1,15 @@
 #ifndef ETUDIANTS_H
 #define ETUDIANTS_H
 
-// Structure pour un étudiant
+// Structure pour un Ã©tudiant
 typedef struct {
     char nom[100];
     char prenom[100];
-    char date_naissance[20];
+    char dateNaissance[20];
     int id;
 } Etudiant;
 
-// Déclarations des fonctions CRUD pour les étudiants
+// DÃ©clarations des fonctions CRUD pour les Ã©tudiants
 void ajouterEtudiant();
 void modifierEtudiant();
 void supprimerEtudiant();

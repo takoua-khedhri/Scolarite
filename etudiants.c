@@ -1,78 +1,85 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "etudiant.h"
+#include "etudiants.h"
 
 #define FICHIER_ETUDIANTS "data/etudiants.txt"
 
-// Fonction pour ajouter un étudiant
+// Fonction pour ajouter un Ã©tudiant
 void ajouterEtudiant() {
     Etudiant etudiant;
     FILE *fichier = fopen(FICHIER_ETUDIANTS, "a");
 
     if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des étudiants.\n");
+        printf("Erreur d'ouverture du fichier des Ã©tudiants.\n");
         return;
     }
 
     printf("Nom : ");
-    scanf("%s", etudiant.nom);
-    printf("Prénom : ");
-    scanf("%s", etudiant.prenom);
+    scanf("%99s", etudiant.nom);
+    printf("PrÃ©nom : ");
+    scanf("%99s", etudiant.prenom);
     printf("Date de naissance (jj/mm/aaaa) : ");
-    scanf("%s", etudiant.dateNaissance);
-    printf("ID étudiant : ");
+    scanf("%19s", etudiant.dateNaissance);
+    printf("ID Ã©tudiant : ");
     scanf("%d", &etudiant.id);
 
-    fprintf(fichier, "%d %s %s %s\n", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
+    fprintf(fichier, "%d %s %s %s", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
 
     fclose(fichier);
-    printf("Étudiant ajouté avec succès.\n");
+    printf("Ã‰tudiant ajoutÃ© avec succÃ¨s.\n");
 }
 
-// Fonction pour modifier un étudiant
+// Fonction pour modifier un Ã©tudiant
 void modifierEtudiant() {
     int id;
-    printf("Entrez l'ID de l'étudiant à modifier : ");
-    scanf("%d", &id);
+    printf("Entrez l'ID de l'Ã©tudiant Ã  modifier : ");
+    if (scanf("%d", &id) != 1) {
+        printf("EntrÃ©e invalide.\n");
+        return;
+    }
 
-    FILE *fichier = fopen(FICHIER_ETUDIANTS, "r+");
-    if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des étudiants.\n");
+    FILE *fichier = fopen(FICHIER_ETUDIANTS, "r");
+    FILE *temp = fopen("data/temp.txt", "w");
+    if (fichier == NULL || temp == NULL) {
+        printf("Erreur d'ouverture des fichiers.\n");
+        if (fichier) fclose(fichier);
+        if (temp) fclose(temp);
         return;
     }
 
     Etudiant etudiant;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %s %s\n", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) != EOF) {
+    while (fscanf(fichier, "%d %99s %99s %19s", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) == 4) {
         if (etudiant.id == id) {
             printf("Entrez le nouveau nom : ");
-            scanf("%s", etudiant.nom);
-            printf("Entrez le nouveau prénom : ");
-            scanf("%s", etudiant.prenom);
+            scanf("%99s", etudiant.nom);
+            printf("Entrez le nouveau prÃ©nom : ");
+            scanf("%99s", etudiant.prenom);
             printf("Entrez la nouvelle date de naissance : ");
-            scanf("%s", etudiant.dateNaissance);
-
-            // Repositionner le curseur et réécrire les informations
-            fseek(fichier, -sizeof(Etudiant), SEEK_CUR);
-            fprintf(fichier, "%d %s %s %s\n", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
-            printf("Étudiant modifié avec succès.\n");
+            scanf("%19s", etudiant.dateNaissance);
             trouve = 1;
-            break;
         }
-    }
-
-    if (!trouve) {
-        printf("Étudiant non trouvé.\n");
+        fprintf(temp, "%d %s %s %s", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
     }
 
     fclose(fichier);
+    fclose(temp);
+
+    if (trouve) {
+        remove(FICHIER_ETUDIANTS);
+        rename("data/temp.txt", FICHIER_ETUDIANTS);
+        printf("Ã‰tudiant modifiÃ© avec succÃ¨s.\n");
+    } else {
+        remove("data/temp.txt");
+        printf("Ã‰tudiant non trouvÃ©.\n");
+    }
 }
 
-// Fonction pour supprimer un étudiant
+// Fonction pour supprimer un Ã©tudiant
 void supprimerEtudiant() {
     int id;
-    printf("Entrez l'ID de l'étudiant à supprimer : ");
+    printf("Entrez l'ID de l'Ã©tudiant Ã  supprimer : ");
     scanf("%d", &id);
 
     FILE *fichier = fopen(FICHIER_ETUDIANTS, "r");
@@ -84,9 +91,9 @@ void supprimerEtudiant() {
 
     Etudiant etudiant;
     int trouve = 0;
-    while (fscanf(fichier, "%d %s %s %s\n", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) != EOF) {
+    while (fscanf(fichier, "%d %99s %99s %19s", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) == 4) {
         if (etudiant.id != id) {
-            fprintf(temp, "%d %s %s %s\n", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
+            fprintf(temp, "%d %s %s %s", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
         } else {
             trouve = 1;
         }
@@ -98,25 +105,25 @@ void supprimerEtudiant() {
     if (trouve) {
         remove(FICHIER_ETUDIANTS);
         rename("data/temp.txt", FICHIER_ETUDIANTS);
-        printf("Étudiant supprimé avec succès.\n");
+        printf("Ã‰tudiant supprimÃ© avec succÃ¨s.\n");
     } else {
-        printf("Étudiant non trouvé.\n");
+        printf("Ã‰tudiant non trouvÃ©.\n");
     }
 }
 
-// Fonction pour afficher les étudiants
+// Fonction pour afficher les Ã©tudiants
 void afficherEtudiants() {
     FILE *fichier = fopen(FICHIER_ETUDIANTS, "r");
 
     if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des étudiants.\n");
+        printf("Erreur d'ouverture du fichier des Ã©tudiants.\n");
         return;
     }
 
     Etudiant etudiant;
-    printf("ID\tNom\tPrénom\tDate de naissance\n");
-    while (fscanf(fichier, "%d %s %s %s\n", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) != EOF) {
-        printf("%d\t%s\t%s\t%s\n", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
+    printf("ID\tNom\tPrÃ©nom\tDate de naissance\n");
+    while (fscanf(fichier, "%d %99s %99s %19s", &etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance) == 4) {
+        printf("%d\t%s\t%s\t%s", etudiant.id, etudiant.nom, etudiant.prenom, etudiant.dateNaissance);
     }
 
     fclose(fichier);

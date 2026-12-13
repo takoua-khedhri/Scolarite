@@ -1,8 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "gestion_scolarite.h"  // Inclure le fichier d'en-tête contenant les prototypes des fonctions
+#include "gestion_scolarite.h"
+#include "etudiants.h"
+#include "cours.h"
+#include "enseignants.h"
+#include "notes.h"  // Inclure le fichier d'en-tÃªte contenant les prototypes des fonctions
 
-// Déclaration des fonctions
+// DÃ©claration des fonctions
 void afficherMenuPrincipal();
 void menuEtudiant();
 void menuCours();
@@ -12,34 +16,26 @@ void menuNote();
 int main() {
     int choix;
 
-    // Initialisation des fichiers si nécessaire
+    // Initialisation des fichiers si nÃ©cessaire
     initialiserEtudiants();
     initialiserCours();
     initialiserEnseignants();
     initialiserNotes();
 
-    void afficherMenuPrincipal() {
-    printf("\n=== Menu Principal ===\n");
-    printf("1. Gestion des Etudiants\n");
-    printf("2. Gestion des Cours\n");
-    printf("3. Gestion des Enseignants\n");
-    printf("4. Gestion des Notes\n");
-    printf("5. Quitter\n");
-}
 
     // Boucle principale du menu
     do {
         afficherMenuPrincipal();
         printf("Veuillez choisir une option : ");
 
-        // Vérification de l'entrée et nettoyage du buffer en cas d'erreur
+        // VÃ©rification de l'entrÃ©e et nettoyage du buffer en cas d'erreur
         if (scanf("%d", &choix) != 1) {
-            printf("Entrée invalide. Essayez à nouveau.\n");
+            printf("EntrÃ©e invalide. Essayez Ã  nouveau.\n");
             while (getchar() != '\n');  // Nettoyer le buffer
-            continue;  // Reprendre la boucle sans exécuter le switch
+            continue;  // Reprendre la boucle sans exÃ©cuter le switch
         }
 
-        // Si l'entrée est valide, on traite le choix de l'utilisateur
+        // Si l'entrÃ©e est valide, on traite le choix de l'utilisateur
         switch (choix) {
             case 1:
                 menuEtudiant();
@@ -57,7 +53,7 @@ int main() {
                 printf("Au revoir !\n");
                 break;
             default:
-                printf("Option invalide. Essayez à nouveau.\n");
+                printf("Option invalide. Essayez Ã  nouveau.\n");
         }
     } while (choix != 5);
 
@@ -65,6 +61,14 @@ int main() {
 }
 
 // Fonction pour afficher le menu principal
+void afficherMenuPrincipal(void) {
+    printf("\n=== Menu Principal ===\n");
+    printf("1. Gestion des Etudiants\n");
+    printf("2. Gestion des Cours\n");
+    printf("3. Gestion des Enseignants\n");
+    printf("4. Gestion des Notes\n");
+    printf("5. Quitter\n");
+}
 
 
 // Fonction pour le sous-menu Etudiant
@@ -79,9 +83,9 @@ void menuEtudiant() {
         printf("5. Retour au Menu Principal\n");
         printf("Votre choix : ");
         if (scanf("%d", &choix) != 1) {
-            printf("Entrée invalide. Essayez à nouveau.\n");
+            printf("EntrÃ©e invalide. Essayez Ã  nouveau.\n");
             while (getchar() != '\n');  // Nettoyer le buffer
-            continue;  // Reprendre la boucle sans exécuter le switch
+            continue;  // Reprendre la boucle sans exÃ©cuter le switch
         }
 
         switch (choix) {
@@ -100,7 +104,7 @@ void menuEtudiant() {
             case 5:
                 return;  // Retour au menu principal
             default:
-                printf("Option invalide. Essayez à nouveau.\n");
+                printf("Option invalide. Essayez Ã  nouveau.\n");
         }
     } while (choix != 5);
 }
@@ -117,9 +121,9 @@ void menuCours() {
         printf("5. Retour au Menu Principal\n");
         printf("Votre choix : ");
         if (scanf("%d", &choix) != 1) {
-            printf("Entrée invalide. Essayez à nouveau.\n");
+            printf("EntrÃ©e invalide. Essayez Ã  nouveau.\n");
             while (getchar() != '\n');  // Nettoyer le buffer
-            continue;  // Reprendre la boucle sans exécuter le switch
+            continue;  // Reprendre la boucle sans exÃ©cuter le switch
         }
 
         switch (choix) {
@@ -138,7 +142,7 @@ void menuCours() {
             case 5:
                 return;  // Retour au menu principal
             default:
-                printf("Option invalide. Essayez à nouveau.\n");
+                printf("Option invalide. Essayez Ã  nouveau.\n");
         }
     } while (choix != 5);
 }
@@ -155,9 +159,9 @@ void menuEnseignant() {
         printf("5. Retour au Menu Principal\n");
         printf("Votre choix : ");
         if (scanf("%d", &choix) != 1) {
-            printf("Entrée invalide. Essayez à nouveau.\n");
+            printf("EntrÃ©e invalide. Essayez Ã  nouveau.\n");
             while (getchar() != '\n');  // Nettoyer le buffer
-            continue;  // Reprendre la boucle sans exécuter le switch
+            continue;  // Reprendre la boucle sans exÃ©cuter le switch
         }
 
         switch (choix) {
@@ -176,7 +180,7 @@ void menuEnseignant() {
             case 5:
                 return;  // Retour au menu principal
             default:
-                printf("Option invalide. Essayez à nouveau.\n");
+                printf("Option invalide. Essayez Ã  nouveau.\n");
         }
     } while (choix != 5);
 }
@@ -193,9 +197,9 @@ void menuNote() {
         printf("5. Retour au Menu Principal\n");
         printf("Votre choix : ");
         if (scanf("%d", &choix) != 1) {
-            printf("Entrée invalide. Essayez à nouveau.\n");
+            printf("EntrÃ©e invalide. Essayez Ã  nouveau.\n");
             while (getchar() != '\n');  // Nettoyer le buffer
-            continue;  // Reprendre la boucle sans exécuter le switch
+            continue;  // Reprendre la boucle sans exÃ©cuter le switch
         }
 
         switch (choix) {
@@ -214,7 +218,7 @@ void menuNote() {
             case 5:
                 return;  // Retour au menu principal
             default:
-                printf("Option invalide. Essayez à nouveau.\n");
+                printf("Option invalide. Essayez Ã  nouveau.\n");
         }
     } while (choix != 5);
 }

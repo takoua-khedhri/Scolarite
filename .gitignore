@@ -1,0 +1,11 @@
+# Fichiers compilés
+bin/
+obj/
+*.o
+*.exe
+gestion_scolarite
+# Code::Blocks
+*.depend
+*.layout
+# Fichier temporaire de l'application
+data/temp.txt

@@ -16,59 +16,67 @@ void ajouterCours() {
     }
 
     printf("Nom du cours : ");
-    scanf("%s", cours.nom);
+    scanf("%99s", cours.nom);
     printf("Code du cours : ");
-    scanf("%s", cours.code);
-    printf("CrÈdits du cours : ");
+    scanf("%9s", cours.code);
+    printf("Cr√©dits du cours : ");
     scanf("%d", &cours.credits);
 
-    fprintf(fichier, "%s %s %d\n", cours.nom, cours.code, cours.credits);
+    fprintf(fichier, "%s %s %d", cours.nom, cours.code, cours.credits);
 
     fclose(fichier);
-    printf("Cours ajoutÈ avec succËs.\n");
+    printf("Cours ajout√© avec succ√®s.\n");
 }
 
 // Fonction pour modifier un cours
 void modifierCours() {
-    char code[50];
-    printf("Entrez le code du cours ‡ modifier : ");
-    scanf("%s", code);
+    char code[10];
+    printf("Entrez le code du cours √† modifier : ");
+    if (scanf("%9s", code) != 1) {
+        printf("Entr√©e invalide.\n");
+        return;
+    }
 
-    FILE *fichier = fopen(FICHIER_COURS, "r+");
-    if (fichier == NULL) {
-        printf("Erreur d'ouverture du fichier des cours.\n");
+    FILE *fichier = fopen(FICHIER_COURS, "r");
+    FILE *temp = fopen("data/temp.txt", "w");
+    if (fichier == NULL || temp == NULL) {
+        printf("Erreur d'ouverture des fichiers.\n");
+        if (fichier) fclose(fichier);
+        if (temp) fclose(temp);
         return;
     }
 
     Cours cours;
     int trouve = 0;
-    while (fscanf(fichier, "%s %s %d\n", cours.nom, cours.code, &cours.credits) != EOF) {
+    while (fscanf(fichier, "%99s %9s %d", cours.nom, cours.code, &cours.credits) == 3) {
         if (strcmp(cours.code, code) == 0) {
             printf("Entrez le nouveau nom du cours : ");
-            scanf("%s", cours.nom);
-            printf("Entrez le nouveau nombre de crÈdits : ");
+            scanf("%99s", cours.nom);
+            printf("Entrez le nouveau nombre de cr√©dits : ");
             scanf("%d", &cours.credits);
-
-            fseek(fichier, -sizeof(Cours), SEEK_CUR);
-            fprintf(fichier, "%s %s %d\n", cours.nom, cours.code, cours.credits);
-            printf("Cours modifiÈ avec succËs.\n");
             trouve = 1;
-            break;
         }
-    }
-
-    if (!trouve) {
-        printf("Cours non trouvÈ.\n");
+        fprintf(temp, "%s %s %d", cours.nom, cours.code, cours.credits);
     }
 
     fclose(fichier);
+    fclose(temp);
+
+    if (trouve) {
+        remove(FICHIER_COURS);
+        rename("data/temp.txt", FICHIER_COURS);
+        printf("Cours modifi√© avec succ√®s.\n");
+    } else {
+        remove("data/temp.txt");
+        printf("Cours non trouv√©.\n");
+    }
 }
 
 // Fonction pour supprimer un cours
 void supprimerCours() {
-    char code[50];
-    printf("Entrez le code du cours ‡ supprimer : ");
-    scanf("%s", code);
+    char code[10];
+    printf("Entrez le code du cours √† supprimer : ");
+    scanf("%9s", code);
 
     FILE *fichier = fopen(FICHIER_COURS, "r");
     FILE *temp = fopen("data/temp.txt", "w");
@@ -79,9 +87,9 @@ void supprimerCours() {
 
     Cours cours;
     int trouve = 0;
-    while (fscanf(fichier, "%s %s %d\n", cours.nom, cours.code, &cours.credits) != EOF) {
+    while (fscanf(fichier, "%99s %9s %d", cours.nom, cours.code, &cours.credits) == 3) {
         if (strcmp(cours.code, code) != 0) {
-            fprintf(temp, "%s %s %d\n", cours.nom, cours.code, cours.credits);
+            fprintf(temp, "%s %s %d", cours.nom, cours.code, cours.credits);
         } else {
             trouve = 1;
         }
@@ -93,9 +101,9 @@ void supprimerCours() {
     if (trouve) {
         remove(FICHIER_COURS);
         rename("data/temp.txt", FICHIER_COURS);
-        printf("Cours supprimÈ avec succËs.\n");
+        printf("Cours supprim√© avec succ√®s.\n");
     } else {
-        printf("Cours non trouvÈ.\n");
+        printf("Cours non trouv√©.\n");
     }
 }
 
@@ -109,9 +117,9 @@ void afficherCours() {
     }
 
     Cours cours;
-    printf("Nom\tCode\tCrÈdits\n");
-    while (fscanf(fichier, "%s %s %d\n", cours.nom, cours.code, &cours.credits) != EOF) {
-        printf("%s\t%s\t%d\n", cours.nom, cours.code, cours.credits);
+    printf("Nom\tCode\tCr√©dits\n");
+    while (fscanf(fichier, "%99s %9s %d", cours.nom, cours.code, &cours.credits) == 3) {
+        printf("%s\t%s\t%d", cours.nom, cours.code, cours.credits);
     }
 
     fclose(fichier);
